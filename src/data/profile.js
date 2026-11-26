@@ -9,10 +9,11 @@ export const profile = {
   firstName: 'Takudzwa',
   lastName: 'Wushe',
   role: 'Assistant Data Scientist',
-  // The hero shows the field, not the job title; the title stays in the career history.
-  heroRole: 'Data Scientist',
+  // The hero shows the positions I play, not the job title; the title stays in the career history.
+  // First is the main position, the rest are the ones I can also play, as on a player card.
+  positions: ['ML Engineer', 'AI Engineer', 'Data Scientist'],
   study: 'MSc Applied AI',
-  position: 'DS',
+  position: 'ML',
   nation: 'Zimbabwe',
   location: 'Coventry, UK',
   // The card's club is where I play now.
@@ -21,13 +22,13 @@ export const profile = {
   cricket: 'Australia & Zimbabwe',
   cricketFavourite: 'Steve Smith',
   football: 'Watches loads of football',
-  tagline: "I'm most interested in analysing data and in deep learning, especially taking messy raw data and getting something useful out of it. I'm open to data science, deep learning and quantitative research roles.",
+  tagline: "I'm most interested in machine learning and deep learning, especially taking messy raw data and turning it into a model people can actually use, from the dataset through to the pipeline around it. I'm open to machine learning engineering, AI engineering, data science and quantitative research roles.",
   // One cleared headline result for the hero; the full story is in its match report.
   headline: { value: 'F1 0.920', detail: 'on 687 held-out clips', project: 'Animal Detector', href: '#/case/animal-detector' },
   // The public CV: the master CV with the phone number taken out.
   cv: '/Takudzwa-Wushe-CV.pdf',
   // Where I want to go next, said the same way wherever it comes up.
-  nextStep: 'data science, deep learning and quantitative research roles',
+  nextStep: 'machine learning engineering, AI engineering, data science and quantitative research roles',
   email: 'tk.wushe@gmail.com',
   links: {
     github: 'https://github.com/tkwushe',

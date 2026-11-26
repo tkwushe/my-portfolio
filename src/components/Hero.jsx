@@ -7,10 +7,14 @@ import crest from '../assets/arsenal-crest.svg';
 
 
 export default function Hero({ entrance = false, waiting = false, returning = false }) {
+  const [main, ...alt] = profile.positions;
   return (
     <section className={`hero${entrance ? ' hero--entrance' : ''}${waiting ? ' hero--waiting' : ''}${returning ? ' hero--returning' : ''}`} id="top">
+      {/* The ground at night: the crowd in the stand, the floodlights and the pitch running away from the camera. */}
+      <div className="hero__stand" aria-hidden="true" />
       <div className="hero__beam hero__beam--left" aria-hidden="true" />
       <div className="hero__beam hero__beam--right" aria-hidden="true" />
+      <div className="hero__floor" aria-hidden="true" />
 
       <div className="hero__inner">
         <div className="hero__copy">
@@ -22,10 +26,16 @@ export default function Hero({ entrance = false, waiting = false, returning = fa
             <span className="hero__first">{profile.firstName}</span>
             <span className="hero__last">{profile.lastName}</span>
           </h1>
-          <p className="hero__role">
-            <span>{profile.heroRole}</span>
-            <span>{profile.study}</span>
-          </p>
+          {/* Positions, as on a player card: the main one first, then the others I can play. */}
+          <div className="hero__positions">
+            <p className="hero__positions-label">Positions</p>
+            <ul className="hero__role">
+              <li className="hero__role-main">{main}</li>
+              {alt.map((pos) => (
+                <li key={pos}>{pos}</li>
+              ))}
+            </ul>
+          </div>
           <p className="hero__tagline">{profile.tagline}</p>
           <a className="hero__result" href={profile.headline.href}>
             <span className="hero__result-label">Latest result</span>
@@ -64,11 +74,11 @@ export default function Hero({ entrance = false, waiting = false, returning = fa
       <dl className="statbar statbar--words">
         <div>
           <dt>Open to</dt>
-          <dd>DS · DL · Quant roles</dd>
+          <dd>ML · AI · Data roles</dd>
         </div>
         <div>
-          <dt>Studying</dt>
-          <dd>MSc at Warwick</dd>
+          <dt>Studying · Warwick</dt>
+          <dd>MSc Applied AI</dd>
         </div>
         <div>
           <dt>Toolkit</dt>

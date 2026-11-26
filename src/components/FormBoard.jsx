@@ -9,7 +9,7 @@ export default function FormBoard() {
   const stage = form[active];
   return (
     <aside className="hero__board" aria-labelledby="hero-form-title">
-      <p className="hero__board-tab">Form · how my approach has changed since 2022</p>
+      <p className="hero__board-tab">Form guide · since 2022</p>
       <h2 id="hero-form-title" className="hero__board-title">Reactive to proactive</h2>
       <Pitch active={active} decorative />
       <ol className="hero__board-list">

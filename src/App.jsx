@@ -19,7 +19,7 @@ import { CardDefs } from './components/Card';
 import { findProject } from './data/projects';
 import { useRevealAll } from './hooks/useRevealAll';
 
-const SITE_TITLE = 'Takudzwa Wushe · Data Science & Deep Learning';
+const SITE_TITLE = 'Takudzwa Wushe · Machine Learning & AI';
 const WALKOUT_KEY = 'walkout-seen';
 
 // Hash routing: `#/case/<slug>` opens a case study, any other hash is a section anchor.

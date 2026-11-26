@@ -1,6 +1,6 @@
 # Takudzwa Wushe
 
-> Assistant Data Scientist at Pegara (a startup, team of three) and MSc Applied AI student at the University of Warwick, with a First Class BSc in Software Engineering from Anglia Ruskin University. Based in Coventry, UK. Most interested in analysing data and in deep learning, including video detection and knowledge distillation. Open to data science, deep learning and quantitative research roles.
+> Assistant Data Scientist at Pegara (a startup, team of three) and MSc Applied AI student at the University of Warwick, with a First Class BSc in Software Engineering from Anglia Ruskin University. Based in Coventry, UK. Most interested in analysing data and in deep learning, including video detection and knowledge distillation. Open to machine learning engineering, AI engineering, data science and quantitative research roles.
 
 ## Projects
 

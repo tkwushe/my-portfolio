@@ -42,3 +42,4 @@ CLAUDE.md
 # public/ 
 # Internal plans and review notes: they name employer projects and people
 docs/superpowers/
+.netlify/
