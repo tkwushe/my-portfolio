@@ -8,6 +8,9 @@ export default defineConfig({
     // Netlify publishes this directory (see netlify.toml).
     outDir: 'build',
     emptyOutDir: true,
+    // The largest chunk is three.js for the walkout intro (about 520 kB, 130 kB gzipped). It is
+    // loaded only when the intro plays, so it is allowed above the default 500 kB warning.
+    chunkSizeWarningLimit: 600,
   },
   server: {
     port: 3000,

@@ -1636,6 +1636,8 @@ svg {
 }
 
 /* ---------- Walkout intro ---------- */
+/* Three broadcast beats, wiped in and out like lower thirds. Where WebGL allows, walkoutScene.js
+   draws the ground settling into the pitch behind them, and the CSS beams step aside. */
 .walkout {
   position: fixed;
   inset: 0;
@@ -1645,8 +1647,22 @@ svg {
   animation: walkout-out 400ms ease-in 2600ms forwards;
 }
 
-.walkout__beam {
-  rotate: var(--from);
+.walkout__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.walkout--lit .walkout__scene {
+  opacity: 1;
+}
+
+.walkout--lit .walkout__beam {
+  display: none;
 }
 
 .walkout__stage {
@@ -1656,38 +1672,73 @@ svg {
   place-items: center;
 }
 
+.walkout--lit .walkout__stage {
+  text-shadow: 0 2px 28px rgba(5, 7, 13, 0.85);
+}
+
 .walkout__step {
   grid-area: 1 / 1;
   opacity: 0;
   font-family: var(--font-display);
-  font-size: clamp(7rem, 26vw, 17rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 0.88;
   color: var(--white);
-  animation: walkout-step 620ms var(--ease) both;
+  animation: walkout-plate 640ms var(--ease) 80ms both;
 }
 
-.walkout__step--1 { animation-delay: 80ms; }
-.walkout__step--2 { animation-delay: 520ms; }
-.walkout__step--3 { animation-delay: 960ms; }
-
-.walkout__step--4 {
-  color: var(--gold);
-  animation-delay: 1400ms;
-  animation-duration: 640ms;
+.walkout__step--2 {
+  animation-duration: 680ms;
+  animation-delay: 720ms;
 }
 
 /* The last beat is my name, held until the curtain lifts on the same name in the hero. */
-.walkout__step--5 {
-  animation: walkout-card 560ms var(--ease) 1940ms both;
+.walkout__step--3 {
+  animation: walkout-name 520ms var(--ease) 1400ms both;
+}
+
+.walkout__pair {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 6vw, 56px);
+}
+
+.walkout__flag {
+  width: min(36vw, 210px);
+}
+
+.walkout__crest {
+  width: auto;
+  height: min(32vw, 180px);
+}
+
+.walkout__mark {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  column-gap: clamp(18px, 4vw, 40px);
+  font-size: clamp(4.5rem, 19vw, 11rem);
+}
+
+.walkout__rating {
+  color: var(--gold);
+}
+
+.walkout__label {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
 }
 
 .walkout__name {
   display: grid;
   justify-items: center;
-  font-family: var(--font-display);
   font-size: clamp(3.5rem, 15vw, 9rem);
-  font-weight: 900;
   line-height: 0.86;
   text-transform: uppercase;
 }
@@ -1697,17 +1748,6 @@ svg {
   -webkit-text-stroke: 2px var(--white);
 }
 
-.walkout__flag {
-  width: min(52vw, 320px);
-  box-shadow: 0 0 80px rgba(255, 255, 255, 0.35);
-}
-
-.walkout__crest {
-  width: min(46vw, 260px);
-  height: auto;
-  filter: drop-shadow(0 0 60px rgba(239, 1, 7, 0.7));
-}
-
 .walkout__skip {
   position: absolute;
   left: 50%;
@@ -1715,7 +1755,7 @@ svg {
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line-strong);
-  background: transparent;
+  background: rgba(7, 10, 18, 0.6);
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -1725,16 +1765,17 @@ svg {
   transform: translateX(-50%);
 }
 
-@keyframes walkout-step {
-  0% { opacity: 0; transform: scale(2.6); filter: blur(14px); }
-  28% { opacity: 1; transform: scale(1); filter: blur(0); }
-  78% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.82); }
+/* In from the left like a lower third, held, then out to the right. */
+@keyframes walkout-plate {
+  0% { opacity: 1; clip-path: inset(0 100% 0 0); transform: translateX(-24px); }
+  26% { clip-path: inset(0 0 0 0); transform: none; }
+  80% { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 100%); transform: translateX(16px); }
 }
 
-@keyframes walkout-card {
-  0% { opacity: 0; transform: translateY(40px) rotateY(80deg) scale(0.9); }
-  100% { opacity: 1; transform: none; }
+@keyframes walkout-name {
+  from { opacity: 1; clip-path: inset(0 100% 0 0); transform: translateX(-24px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
 }
 
 @keyframes walkout-out {
