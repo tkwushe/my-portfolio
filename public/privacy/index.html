@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Job Desk · Takudzwa Wushe</title>
+    <meta name="description" content="How Job Desk, my private job-search tracker, uses read-only access to my own Gmail." />
+    <link rel="canonical" href="https://takudzwawushe.com/privacy/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070a12;
+        --text: #f4f6fb;
+        --text-soft: #d3daea;
+        --text-muted: #9aa6bf;
+        --line: rgba(255, 255, 255, 0.1);
+        --red: #df0007;
+        --red-bright: #ff5a5f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text-soft);
+        font: 400 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main { max-width: 42rem; margin: 0 auto; padding: 56px 24px 72px; }
+      .kicker {
+        display: inline-block;
+        margin: 0 0 18px;
+        padding: 4px 10px;
+        background: var(--red);
+        color: #fff;
+        font: 700 0.75rem/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 { margin: 0 0 8px; color: var(--text); font-size: 2rem; line-height: 1.15; }
+      h2 { margin: 36px 0 8px; color: var(--text); font-size: 1.125rem; }
+      p, ul { margin: 0 0 14px; }
+      ul { padding-left: 1.2em; }
+      li { margin-bottom: 6px; }
+      .updated { color: var(--text-muted); font: 500 0.8125rem/1.5 ui-monospace, 'SF Mono', Menlo, monospace; }
+      a { color: var(--red-bright); text-underline-offset: 3px; }
+      a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+      footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Privacy</p>
+      <h1>Job Desk</h1>
+      <p class="updated">Last updated 15 December 2026</p>
+
+      <p>
+        Job Desk is a private tool I built to keep track of my own job applications. I am its only
+        user, and it sits behind a sign-in that only I can pass. This page explains what it does
+        with my Gmail, because Google asks every app that reads Gmail to say so in public.
+      </p>
+
+      <h2>What it reads</h2>
+      <p>
+        Job Desk has read-only access to my own Gmail account (Google's
+        <code>gmail.readonly</code> permission). It cannot send, delete, label or change any email.
+        Every few minutes it searches my inbox for messages that look like they are about my
+        applications: mail from applicant-tracking systems, from employers I have applied to, and
+        mail with phrases such as an assessment or interview invitation. It does not look at
+        anything else.
+      </p>
+
+      <h2>What happens to it</h2>
+      <ul>
+        <li>
+          The text of each matching email is sent to Anthropic's Claude API, which works out what the
+          email means, for example an interview invitation or a rejection. Nothing else from my
+          mailbox is sent.
+        </li>
+        <li>
+          Job Desk keeps a short record of each relevant email in its own database on Cloudflare:
+          the date, the sender's domain, a shortened subject, the kind of email and a one-line
+          summary. It does not keep the full email.
+        </li>
+        <li>Nothing is changed in my applications until I accept it myself.</li>
+        <li>These records are deleted automatically after 18 months.</li>
+      </ul>
+
+      <h2>What it never does</h2>
+      <p>
+        It never shares, sells or publishes any of this, never uses it for advertising, and never
+        reads anyone else's account. Job Desk's use of information received from Google APIs
+        follows the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+        Services User Data Policy</a>, including its Limited Use requirements.
+      </p>
+
+      <h2>Turning it off</h2>
+      <p>
+        Access can be removed at any time from
+        <a href="https://myaccount.google.com/connections">Google Account &rsaquo; Third-party
+        connections</a>, after which Job Desk can no longer read anything.
+      </p>
+
+      <h2>Questions</h2>
+      <p>Email me at <a href="mailto:tk.wushe@gmail.com">tk.wushe@gmail.com</a>.</p>
+
+      <footer><a href="/">Back to takudzwawushe.com</a></footer>
+    </main>
+  </body>
+</html>
