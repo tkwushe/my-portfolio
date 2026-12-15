@@ -11,7 +11,13 @@ export default function Footer() {
         <img className="footer__crest" src={crest} alt="" width="292" height="343" />
         Supports {profile.supports}. Not affiliated with the club.
       </p>
-      <p className="footer__note">Full time. Thanks for watching.</p>
+      <p className="footer__note">
+        Full time. Thanks for watching.
+        {/* A quiet way in to my private job desk; anyone else meets a sign-in page. */}
+        <a className="footer__room" href={profile.links.dressingRoom} rel="nofollow noopener">
+          Dressing room<span className="visually-hidden"> (private, sign-in required)</span>
+        </a>
+      </p>
     </footer>
   );
 }

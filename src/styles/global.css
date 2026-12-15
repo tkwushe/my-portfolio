@@ -1522,6 +1522,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 8px 24px;
   max-width: var(--wrap);
   margin: 0 auto;
@@ -1543,8 +1544,28 @@ svg {
 }
 
 .footer__note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
+}
+
+/* The way in to the private job desk: as quiet as the line it ends, but a full-size target. */
+.footer__room {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+
+.footer__room:hover,
+.footer__room:focus-visible {
+  color: var(--text-soft);
+  border-bottom-color: currentColor;
 }
 
 /* ---------- Ticker ---------- */

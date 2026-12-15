@@ -33,6 +33,8 @@ export const profile = {
   links: {
     github: 'https://github.com/tkwushe',
     linkedin: 'https://www.linkedin.com/in/takudzwa-wushe-5a874b30a',
+    // Job Desk, my private job-search tracker. Behind Cloudflare Access: only my sign-in gets in.
+    dressingRoom: 'https://job-desk-9nn.pages.dev',
   },
   formEndpoint: 'https://formspree.io/f/xwpkkvpv',
 };
